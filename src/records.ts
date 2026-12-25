@@ -1,0 +1,103 @@
+import type { SymptomRecord } from "./facts.ts";
+
+/** Fifteen invented records. No entry comes from a real person. */
+export const RECORDS: SymptomRecord[] = [
+  { id: "en-1", scenario: "single entry", locale: "en", current: { HOT_FLASH: [4] }, previous: {} },
+  {
+    id: "en-2",
+    scenario: "one below the shared-day threshold",
+    locale: "en",
+    current: { HOT_FLASH: [2, 9, 16], SLEEP: [2, 9, 20] },
+    previous: {},
+  },
+  {
+    id: "en-3",
+    scenario: "exactly at the shared-day threshold",
+    locale: "en",
+    current: { HOT_FLASH: [2, 9, 16], SLEEP: [2, 9, 16] },
+    previous: {},
+  },
+  {
+    id: "en-4",
+    scenario: "full month, several symptoms",
+    locale: "en",
+    current: {
+      HOT_FLASH: [1, 3, 5, 8, 11, 14, 20],
+      SLEEP: [1, 3, 5, 8, 22],
+      BRAIN_FOG: [3, 5, 8, 19],
+      FATIGUE: [6, 7],
+    },
+    previous: { HOT_FLASH: [2, 6, 12], SLEEP: [4, 5, 9, 10, 17, 21], FATIGUE: [1, 2, 3, 4] },
+  },
+  {
+    id: "en-5",
+    scenario: "same count in both periods",
+    locale: "en",
+    current: { JOINT_PAIN: [5, 12, 19] },
+    previous: { JOINT_PAIN: [1, 8, 15] },
+  },
+  { id: "fr-1", scenario: "empty record", locale: "fr", current: {}, previous: {} },
+  {
+    id: "fr-2",
+    scenario: "symptom no longer recorded",
+    locale: "fr",
+    current: { FATIGUE: [3, 9] },
+    previous: { FATIGUE: [2, 7], HOT_FLASH: [4, 8, 15, 23] },
+  },
+  {
+    id: "fr-3",
+    scenario: "increase",
+    locale: "fr",
+    current: { SLEEP: [1, 2, 6, 10, 13, 18, 25] },
+    previous: { SLEEP: [5, 14] },
+  },
+  {
+    id: "fr-4",
+    scenario: "same symptom logged twice in a day",
+    locale: "fr",
+    current: { HOT_FLASH: [2, 2, 2, 9], SLEEP: [2, 2, 2, 9] },
+    previous: { HOT_FLASH: [3] },
+  },
+  {
+    id: "fr-5",
+    scenario: "one symptom up, another down",
+    locale: "fr",
+    current: { BRAIN_FOG: [2, 5, 8, 11], JOINT_PAIN: [5] },
+    previous: { BRAIN_FOG: [9], JOINT_PAIN: [1, 4, 9, 16] },
+  },
+  {
+    id: "ja-1",
+    scenario: "two unrelated entries",
+    locale: "ja",
+    current: { SLEEP: [6], FATIGUE: [21] },
+    previous: {},
+  },
+  {
+    id: "ja-2",
+    scenario: "strong overlap",
+    locale: "ja",
+    current: { HOT_FLASH: [1, 4, 7, 10, 13, 16], SLEEP: [1, 4, 7, 10, 13, 17] },
+    previous: { HOT_FLASH: [5, 6], SLEEP: [5, 6] },
+  },
+  {
+    id: "ja-3",
+    scenario: "decrease",
+    locale: "ja",
+    current: { JOINT_PAIN: [12] },
+    previous: { JOINT_PAIN: [2, 5, 9, 14, 20] },
+  },
+  {
+    id: "ja-4",
+    scenario: "previous period only",
+    locale: "ja",
+    current: {},
+    previous: { BRAIN_FOG: [3, 8, 22] },
+  },
+  {
+    id: "ja-5",
+    scenario: "three overlapping symptoms",
+    locale: "ja",
+    current: { HOT_FLASH: [3, 6, 9, 12], SLEEP: [3, 6, 9, 15], FATIGUE: [3, 6, 9, 18] },
+    previous: {},
+  },
+];

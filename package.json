@@ -1,0 +1,22 @@
+{
+  "name": "ai-summary-checks",
+  "version": "0.1.0",
+  "description": "Checks AI-written health summaries against calculated facts, and proves the checks catch bad output.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "evaluate": "node src/cli.ts",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.0"
+  }
+}
